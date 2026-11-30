@@ -51,16 +51,23 @@
         </div>
       </div>
 
-      <button class="pick-tab" type="button" data-pick>
-        <span class="pick-tab__dot"></span>
-        <span>Ask for a pick</span>
+      <button class="pick-tab" type="button" data-pick>Book a table</button>
+
+      <!-- Logo mark (design/grasgameslogo01.svg). .mascot__eye is an invisible circle over the eye hole, used to aim the pupil -->
+      <button class="mascot" type="button" data-pick aria-label="Need help? Book a table">
+        <span class="mascot__bubble" aria-hidden="true">Need help?</span>
+        <svg class="mascot__bird" viewBox="0 0 905.92 803.21" aria-hidden="true">
+          <path class="mascot__body" d="M905.21,45.51c3.56-14.3-6.86-28.28-21.58-28.97L537.7.46c-151.87-6.17-262.13,50.52-323.35,135.95v-.06S16.41,198.14,16.41,198.14c-15.87,4.95-21.63,24.43-11,37.21l103.57,124.68,125.59,147.66c17.29,19.15,37.2,36.42,59.4,51.42l58.92,242.61c153.71,0,297.47,1.49,433.73,1.49,6.94-79.32-18.28-149.14-65.81-201.92-12.23-13.58-10.05-34.83,4.66-45.69,66.7-49.23,110.45-123,118-209.26,6.66-76.13-16.41-145.66-62.26-200.31l74.36,11.29c11.92,1.81,23.26-5.75,26.17-17.45l23.48-94.37ZM489.33,465.73c-88.32-7.73-148.2-77.41-140.6-164.2,7.46-85.27,78.8-146.54,167.11-138.81,88.32,7.73,149.45,80.59,141.99,165.86-7.59,86.79-80.19,144.88-168.5,137.16Z"/>
+          <circle class="mascot__eye" cx="503" cy="314" r="150"/>
+          <circle class="mascot__pupil" cx="473.17" cy="303.4" r="67"/>
+        </svg>
       </button>
       <button class="home-tab" type="button" data-home aria-label="Back to home" hidden>
         <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M5 14h17M15 6l8 8-8 8" stroke="currentColor" stroke-width="1.6"/></svg>
       </button>
     </section>
 
-    <section class="panel panel--pine" aria-labelledby="tab-0">
+    <section class="panel panel--pine" data-slug="games" aria-labelledby="tab-0">
       <button class="panel__tab" id="tab-0" type="button" aria-expanded="false" aria-controls="panel-0">
         <span class="panel__index">01</span>
         <span class="panel__label">Games</span>
@@ -78,7 +85,7 @@
       </div>
     </section>
 
-    <section class="panel panel--sage" aria-labelledby="tab-1">
+    <section class="panel panel--sage" data-slug="about" aria-labelledby="tab-1">
       <button class="panel__tab" id="tab-1" type="button" aria-expanded="false" aria-controls="panel-1">
         <span class="panel__index">02</span>
         <span class="panel__label">About</span>
@@ -96,7 +103,7 @@
       </div>
     </section>
 
-    <section class="panel panel--stamp" aria-labelledby="tab-2">
+    <section class="panel panel--stamp" data-slug="contact" aria-labelledby="tab-2">
       <button class="panel__tab" id="tab-2" type="button" aria-expanded="false" aria-controls="panel-2">
         <span class="panel__index">03</span>
         <span class="panel__label">Contact</span>
@@ -118,9 +125,9 @@
   <dialog class="modal" aria-labelledby="pick-title">
     <button class="modal__close" type="button" aria-label="Close" autofocus>×</button>
     <div class="dots" aria-hidden="true"></div>
-    <h2 class="modal__title" id="pick-title">Not sure what to play?</h2>
-    <p class="modal__text">Tell us how many players, how much time you have and the last game you loved. We’ll suggest a few worth bringing to the table.</p>
-    <a class="text-link" href="contact/">Ask for a pick
+    <h2 class="modal__title" id="pick-title">Pull up a chair.</h2>
+    <p class="modal__text">Tell us when you’d like a table, how many of you are coming and the last game you loved. We’ll set it up and suggest a few worth bringing.</p>
+    <a class="text-link" href="contact/">Book a table
       <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M5 14h17M15 6l8 8-8 8" stroke="currentColor" stroke-width="1.6"/></svg>
     </a>
   </dialog>
