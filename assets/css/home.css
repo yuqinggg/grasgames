@@ -385,6 +385,32 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
   }
 }
 
+/* Desktop + tablet folder tabs: the mobile idea turned on its side. Each panel is a thin coloured band
+   on the right with a trapezoid tab standing out to its left, staggered top to bottom. */
+@media (min-width: 769px) {
+  :root { --band-w: 18px; }
+  .panel[data-slug="games"] { --tab-y: 4%; }
+  .panel[data-slug="about"] { --tab-y: 34%; }
+  .panel[data-slug="contact"] { --tab-y: 64%; }
+  .panel { flex: 0 0 var(--band-w); overflow: visible; }
+  .panel__tab {
+    inset: var(--tab-y) auto auto calc(1px - var(--rail-width));
+    width: var(--rail-width);
+    height: 28%;
+    justify-content: center;
+    background: inherit;
+    clip-path: polygon(100% 0, 0 36px, 0 calc(100% - 36px), 100% 100%);
+  }
+  .panel__tab:hover { background: inherit; filter: brightness(1.12); }
+  .panel__label { position: static; }
+  .panel__index, .panel__symbol { display: none; }
+  .panel--open { flex: 1 0 0; }
+  .hero--collapsed { flex: 0 0 calc(2 * var(--rail-width)); }
+  .hero__header { padding-right: var(--rail-width); } /* keeps the headline out from under the tabs */
+  /* clears the tabs of the bands to the right */
+  .panel__content { inset: 35px calc(var(--rail-width) + 2 * var(--band-w) + 24px) 8% 6%; }
+}
+
 /* Mobile */
 @media (max-width: 768px) {
   :root { --tab-h: 32px; --band-h: 15px; --head-h: 44px; }
@@ -395,7 +421,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
   .hero__header { inset: 22px 22px auto; flex-direction: row; align-items: center; gap: 10px; }
   .hero__shout { font-size: 11vw; }
   .nav { top: 100%; right: -10px; margin-top: 8px; }
-  .hero__copy { left: 15%; right: 7%; bottom: 8%; }
+  .hero__copy { left: 15%; right: 7%; bottom: auto; top: 50%; transform: translateY(-50%); }
   .hero__title { font-size: 14vw; }
   .hero__copy > .eyebrow { font-size: 9px; margin-bottom: 20px; }
   .hero__copy > .eyebrow::before { width: 28px; height: 5px; }
@@ -403,9 +429,10 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
   .hero__text { font-size: 12px; max-width: 240px; }
   .round-arrow { width: 38px; height: 38px; }
   .pick-tab { font-size: 15px; bottom: 20px; padding: 18px 9px 18px 12px; }
-  .mascot { top: 24%; right: 6%; }
+  /* perched above the folder tabs, on the right */
+  .mascot { top: auto; right: 6%; bottom: calc(var(--tab-h) + 22px); }
   .mascot__bird { width: 64px; }
-  .mascot__bubble { font-size: 14px; padding: 6px 11px; }
+  .mascot__bubble { font-size: 14px; padding: 6px 11px; margin-bottom: 28px; }
   /* Folder tabs: each panel is a coloured band with a trapezoid tab standing above it, staggered left to right */
   .panel { flex: 0 0 var(--band-h); min-height: var(--band-h); overflow: visible; transition: flex .5s; }
   .panel[data-slug="games"] { --tab-x: 62%; }
