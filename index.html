@@ -14,7 +14,7 @@
 </head>
 <body>
   <main class="homepage">
-    <section class="hero" aria-label="Home">
+    <section class="hero paper" aria-label="Home">
       <header class="hero__header">
         <a class="hero__brand" href="#home" data-home>
           <svg class="hero__logo" viewBox="0 0 3573.59 1455.21" role="img" aria-label="Grås Games">
@@ -31,10 +31,12 @@
           </button>
           <div class="nav__menu" id="nav-menu">
             <ul class="nav__list">
-              <li><button class="nav__link" type="button" data-panel="0">Games</button></li>
-              <li><button class="nav__link" type="button" data-panel="1">About</button></li>
-              <li><button class="nav__link" type="button" data-panel="2">Contact</button></li>
-              <li><a class="nav__link" href="services/">Services</a></li>
+              <li><button class="nav__link" type="button" data-panel="0">Cafe</button></li>
+              <li><button class="nav__link" type="button" data-panel="1">Store</button></li>
+              <li><button class="nav__link" type="button" data-panel="2">Atelier</button></li>
+              <li><button class="nav__link" type="button" data-panel="3">Clüb</button></li>
+              <li><button class="nav__link" type="button" data-panel="4">About</button></li>
+              <li><button class="nav__link" type="button" data-panel="5">FAQs</button></li>
             </ul>
           </div>
         </nav>
@@ -51,10 +53,10 @@
         </div>
       </div>
 
-      <button class="pick-tab" type="button" data-pick>Book a table</button>
+      <button class="pick-tab" type="button" data-pick hidden>Book a table</button>
 
       <!-- Logo mark (design/grasgameslogo01.svg). .mascot__eye is an invisible circle over the eye hole, used to aim the pupil -->
-      <button class="mascot" type="button" data-pick aria-label="Need help? Book a table">
+      <button class="mascot" type="button" data-pick aria-label="Need help? Ask us">
         <span class="mascot__bubble" aria-hidden="true">Need help?</span>
         <svg class="mascot__bird" viewBox="0 0 905.92 803.21" aria-hidden="true">
           <path class="mascot__body" d="M905.21,45.51c3.56-14.3-6.86-28.28-21.58-28.97L537.7.46c-151.87-6.17-262.13,50.52-323.35,135.95v-.06S16.41,198.14,16.41,198.14c-15.87,4.95-21.63,24.43-11,37.21l103.57,124.68,125.59,147.66c17.29,19.15,37.2,36.42,59.4,51.42l58.92,242.61c153.71,0,297.47,1.49,433.73,1.49,6.94-79.32-18.28-149.14-65.81-201.92-12.23-13.58-10.05-34.83,4.66-45.69,66.7-49.23,110.45-123,118-209.26,6.66-76.13-16.41-145.66-62.26-200.31l74.36,11.29c11.92,1.81,23.26-5.75,26.17-17.45l23.48-94.37ZM489.33,465.73c-88.32-7.73-148.2-77.41-140.6-164.2,7.46-85.27,78.8-146.54,167.11-138.81,88.32,7.73,149.45,80.59,141.99,165.86-7.59,86.79-80.19,144.88-168.5,137.16Z"/>
@@ -67,14 +69,29 @@
       </button>
     </section>
 
-    <section class="panel panel--pine" data-slug="games" aria-labelledby="tab-0">
+    <section class="panel panel--pine" data-slug="cafe" aria-labelledby="tab-0">
       <button class="panel__tab" id="tab-0" type="button" aria-expanded="false" aria-controls="panel-0">
         <span class="panel__index">01</span>
-        <span class="panel__label">Games</span>
+        <span class="panel__label">Cafe</span>
         <span class="panel__symbol" aria-hidden="true">+</span>
       </button>
       <div class="panel__content" id="panel-0" inert>
-        <p class="eyebrow">01 — Find your next favourite</p>
+        <p class="eyebrow">01 — Come in and stay a while</p>
+        <div class="panel__story">
+          <h2 class="panel__title">Pull up a chair, stay for a round.</h2>
+          <p class="panel__text">Something to sip, something to share and a table that has room for your game.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel panel--sage" data-slug="store" aria-labelledby="tab-1">
+      <button class="panel__tab" id="tab-1" type="button" aria-expanded="false" aria-controls="panel-1">
+        <span class="panel__index">02</span>
+        <span class="panel__label">Store</span>
+        <span class="panel__symbol" aria-hidden="true">+</span>
+      </button>
+      <div class="panel__content" id="panel-1" inert>
+        <p class="eyebrow">02 — Games to take home</p>
         <div class="panel__story">
           <h2 class="panel__title">Find your next table favourite.</h2>
           <p class="panel__text">Unusual worlds, clever mechanics and the makers behind them. Every game comes with what you actually need to know: player count, play time and complexity.</p>
@@ -85,14 +102,44 @@
       </div>
     </section>
 
-    <section class="panel panel--sage" data-slug="about" aria-labelledby="tab-1">
-      <button class="panel__tab" id="tab-1" type="button" aria-expanded="false" aria-controls="panel-1">
-        <span class="panel__index">02</span>
+    <section class="panel panel--deep" data-slug="atelier" aria-labelledby="tab-2">
+      <button class="panel__tab" id="tab-2" type="button" aria-expanded="false" aria-controls="panel-2">
+        <span class="panel__index">03</span>
+        <span class="panel__label">Atelier</span>
+        <span class="panel__symbol" aria-hidden="true">+</span>
+      </button>
+      <div class="panel__content" id="panel-2" inert>
+        <p class="eyebrow">03 — Made by hand</p>
+        <div class="panel__story">
+          <h2 class="panel__title">A table for making things.</h2>
+          <p class="panel__text">A corner for trying ideas out: sketching, building and testing the game that is still in your head.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel panel--stamp" data-slug="club" aria-labelledby="tab-3">
+      <button class="panel__tab" id="tab-3" type="button" aria-expanded="false" aria-controls="panel-3">
+        <span class="panel__index">04</span>
+        <span class="panel__label">Clüb</span>
+        <span class="panel__symbol" aria-hidden="true">+</span>
+      </button>
+      <div class="panel__content" id="panel-3" inert>
+        <p class="eyebrow">04 — Your regular seat</p>
+        <div class="panel__story">
+          <h2 class="panel__title">Same table, new stories.</h2>
+          <p class="panel__text">For people who like coming back. Meet other players, learn something new and play one more round.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel panel--pine" data-slug="about" aria-labelledby="tab-4">
+      <button class="panel__tab" id="tab-4" type="button" aria-expanded="false" aria-controls="panel-4">
+        <span class="panel__index">05</span>
         <span class="panel__label">About</span>
         <span class="panel__symbol" aria-hidden="true">+</span>
       </button>
-      <div class="panel__content" id="panel-1" inert>
-        <p class="eyebrow">02 — Playfully offbeat, seriously welcoming</p>
+      <div class="panel__content" id="panel-4" inert>
+        <p class="eyebrow">05 — Playfully offbeat, seriously welcoming</p>
         <div class="panel__story">
           <h2 class="panel__title">Everyone gets a seat at the table.</h2>
           <p class="panel__text">At Grås Games, we believe that tabletop games are so much more than just entertainment. They are experiences that bring people together, spark creativity, encourage discovery, and create meaningful connections.</p>
@@ -103,17 +150,17 @@
       </div>
     </section>
 
-    <section class="panel panel--stamp" data-slug="contact" aria-labelledby="tab-2">
-      <button class="panel__tab" id="tab-2" type="button" aria-expanded="false" aria-controls="panel-2">
-        <span class="panel__index">03</span>
-        <span class="panel__label">Contact</span>
+    <section class="panel panel--sage" data-slug="faqs" aria-labelledby="tab-5">
+      <button class="panel__tab" id="tab-5" type="button" aria-expanded="false" aria-controls="panel-5">
+        <span class="panel__index">06</span>
+        <span class="panel__label">FAQs</span>
         <span class="panel__symbol" aria-hidden="true">+</span>
       </button>
-      <div class="panel__content" id="panel-2" inert>
-        <p class="eyebrow">03 — Say hello</p>
+      <div class="panel__content" id="panel-5" inert>
+        <p class="eyebrow">06 — Good to know</p>
         <div class="panel__story">
-          <h2 class="panel__title">Every good game starts with an invite.</h2>
-          <p class="panel__text">A question, a game we should know about, or a group looking for something new? Write to us. We’d love to hear what’s on your table.</p>
+          <h2 class="panel__title">Ask before you roll.</h2>
+          <p class="panel__text">A question about visiting, booking or a game we should know about? Write to us. We’d love to hear it.</p>
           <a class="text-link" href="contact/">Get in touch
             <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M5 14h17M15 6l8 8-8 8" stroke="currentColor" stroke-width="1.6"/></svg>
           </a>
@@ -126,8 +173,8 @@
     <button class="modal__close" type="button" aria-label="Close" autofocus>×</button>
     <div class="dots" aria-hidden="true"></div>
     <h2 class="modal__title" id="pick-title">Pull up a chair.</h2>
-    <p class="modal__text">Tell us when you’d like a table, how many of you are coming and the last game you loved. We’ll set it up and suggest a few worth bringing.</p>
-    <a class="text-link" href="contact/">Book a table
+    <p class="modal__text">Not sure what to play? Tell us how many of you there are and the last game you loved. We’ll suggest a few worth trying.</p>
+    <a class="text-link" href="contact/">Get in touch
       <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M5 14h17M15 6l8 8-8 8" stroke="currentColor" stroke-width="1.6"/></svg>
     </a>
   </dialog>
