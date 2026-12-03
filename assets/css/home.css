@@ -64,7 +64,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
   min-height: 100svh;
   position: relative;
   overflow: hidden;
-  background: var(--paper);
   color: var(--deep-pine);
   transition: flex var(--dur-panel) var(--ease-panel);
 }
@@ -202,6 +201,14 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
 .panel--pine { background: var(--pine); }
 .panel--sage { background: var(--sage); color: var(--ink); }
 .panel--stamp { background: var(--stamp); }
+.panel--deep { background: var(--deep-pine); }
+/* tab order, used to stagger the folder tabs */
+.panel[data-slug="cafe"] { --i: 0; }
+.panel[data-slug="store"] { --i: 1; }
+.panel[data-slug="atelier"] { --i: 2; }
+.panel[data-slug="club"] { --i: 3; }
+.panel[data-slug="about"] { --i: 4; }
+.panel[data-slug="faqs"] { --i: 5; }
 
 .panel__tab {
   position: absolute;
@@ -388,35 +395,32 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
 /* Desktop + tablet folder tabs: the mobile idea turned on its side. Each panel is a thin coloured band
    on the right with a trapezoid tab standing out to its left, staggered top to bottom. */
 @media (min-width: 769px) {
-  :root { --band-w: 18px; }
-  .panel[data-slug="games"] { --tab-y: 4%; }
-  .panel[data-slug="about"] { --tab-y: 34%; }
-  .panel[data-slug="contact"] { --tab-y: 64%; }
+  :root { --band-w: 12px; }
   .panel { flex: 0 0 var(--band-w); overflow: visible; }
   .panel__tab {
-    inset: var(--tab-y) auto auto calc(1px - var(--rail-width));
+    inset: calc(2.5% + var(--i) * 16.2%) auto auto calc(1px - var(--rail-width));
     width: var(--rail-width);
-    height: 28%;
+    height: 14%;
     justify-content: center;
     background: inherit;
-    clip-path: polygon(100% 0, 0 36px, 0 calc(100% - 36px), 100% 100%);
+    clip-path: polygon(100% 0, 0 14px, 0 calc(100% - 14px), 100% 100%);
   }
   .panel__tab:hover { background: inherit; filter: brightness(1.12); }
-  .panel__label { position: static; }
+  .panel__label { position: static; font-size: clamp(12px, min(1.2vw, 2.4vh), 20px); }
   .panel__index, .panel__symbol { display: none; }
   .panel--open { flex: 1 0 0; }
   .hero--collapsed { flex: 0 0 calc(2 * var(--rail-width)); }
   .hero__header { padding-right: var(--rail-width); } /* keeps the headline out from under the tabs */
   /* clears the tabs of the bands to the right */
-  .panel__content { inset: 35px calc(var(--rail-width) + 2 * var(--band-w) + 24px) 8% 6%; }
+  .panel__content { inset: 35px calc(var(--rail-width) + 5 * var(--band-w) + 24px) 8% 6%; }
 }
 
 /* Mobile */
 @media (max-width: 768px) {
-  :root { --tab-h: 32px; --band-h: 15px; --head-h: 44px; }
+  :root { --tab-h: 28px; --band-h: 10px; --head-h: 44px; }
   body { overflow: auto; }
   .homepage { flex-direction: column; }
-  .hero { min-height: calc(100svh - 3 * var(--band-h)); flex: 1 0 auto; }
+  .hero { min-height: calc(100svh - 6 * var(--band-h)); flex: 1 0 auto; transition: flex .5s, min-height .5s; } /* same timing as .panel */
   .hero::before { display: none; }
   .hero__header { inset: 22px 22px auto; flex-direction: row; align-items: center; gap: 10px; }
   .hero__shout { font-size: 11vw; }
@@ -433,16 +437,14 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
   .mascot { top: auto; right: 6%; bottom: calc(var(--tab-h) + 22px); }
   .mascot__bird { width: 64px; }
   .mascot__bubble { font-size: 14px; padding: 6px 11px; margin-bottom: 28px; }
-  /* Folder tabs: each panel is a coloured band with a trapezoid tab standing above it, staggered left to right */
-  .panel { flex: 0 0 var(--band-h); min-height: var(--band-h); overflow: visible; transition: flex .5s; }
-  .panel[data-slug="games"] { --tab-x: 62%; }
-  .panel[data-slug="about"] { --tab-x: 33%; }
-  .panel[data-slug="contact"] { --tab-x: 4%; }
+  /* Folder tabs: each panel is a coloured band with a trapezoid tab standing above it, side by side. Cafe is
+     the lowest and in front; each later tab steps up and sits further back, FAQs highest. */
+  .panel { order: calc(6 - var(--i)); z-index: calc(6 - var(--i)); flex: 0 0 var(--band-h); min-height: var(--band-h); overflow: visible; transition: flex .5s; }
   .panel__tab {
     inset: auto;
     top: calc(1px - var(--tab-h));
-    left: var(--tab-x);
-    width: 34%;
+    left: calc(var(--i) * 16.56%);
+    width: 17.2%;
     height: var(--tab-h);
     flex-direction: row;
     justify-content: center;
@@ -451,9 +453,9 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
     clip-path: polygon(0 100%, 12% 0, 88% 0, 100% 100%);
   }
   .panel__tab:hover { background: inherit; filter: brightness(1.12); }
-  .panel__label { position: static; writing-mode: horizontal-tb; transform: none; font-size: 16px; }
+  .panel__label { position: static; writing-mode: horizontal-tb; transform: none; font-size: 13px; }
   .panel__index, .panel__symbol { display: none; }
-  .panel--open { flex: 1 0 calc(100svh - var(--tab-h) - var(--head-h) - 2 * var(--band-h)); }
+  .panel--open { flex: 1 0 calc(100svh - var(--tab-h) - var(--head-h) - 5 * var(--band-h)); }
   .hero--collapsed { min-height: calc(var(--tab-h) + var(--head-h)); flex: 0 0 calc(var(--tab-h) + var(--head-h)); }
   .home-tab { top: 8px; left: 20px; }
   .panel__content { inset: 30px 25px 44px; } /* clears the next folder's tab */
@@ -462,6 +464,10 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
   .panel__content .eyebrow { font-size: 10px; }
   .text-link { font-size: 15px; margin-top: 10px; }
   .modal { padding: 45px 28px; }
+}
+
+@media (max-width: 360px) {
+  .panel__label { font-size: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
