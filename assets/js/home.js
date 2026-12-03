@@ -9,8 +9,28 @@
   const slugs = panels.map((p) => p.dataset.slug);
   let active = null;
 
+  // The About panel is one long scroll: down fills the screen, up brings the tabs back.
+  const page = document.querySelector('.homepage');
+  const reader = document.querySelector('.panel__content--scroll');
+  let lastTop = 0;
+  const setReading = (on) => page.classList.toggle('homepage--reading', on);
+  reader.addEventListener('scroll', () => {
+    const top = reader.scrollTop;
+    const atEnd = top >= reader.scrollHeight - reader.clientHeight - 2;
+    // the fade and arrow go once scrolling starts (or if there is nothing to scroll)
+    reader.parentElement.classList.toggle('panel--scrolled', top > 8 || atEnd);
+    if (top > 0 && Math.abs(top - lastTop) < 6) return;
+    const down = top > lastTop;
+    lastTop = top;
+    // growing to full screen can pull scrollTop back at the very end; that isn't an upward scroll
+    if (down && top > 24) setReading(true);
+    else if (top <= 0 || (!down && !atEnd)) setReading(false);
+  }, { passive: true });
+
   const setActive = (index) => {
     active = index;
+    setReading(false);
+    if (panels[index]?.contains(reader)) reader.scrollTop = lastTop = 0;
     hero.classList.toggle('hero--collapsed', index !== null);
     homeTab.hidden = index === null;
     document.title = index === null ? baseTitle : `${panels[index].querySelector('.panel__label').textContent} — Gras Games`;
@@ -60,9 +80,19 @@
   });
 
   // Mascot pupil follows the pointer; on touch it follows the last tap/drag, then settles back.
+  // On mobile it also looks around at random whenever it isn't being touched.
   const eye = document.querySelector('.mascot__eye');
   const pupil = document.querySelector('.mascot__pupil');
-  let settle;
+  const wanders = window.matchMedia('(max-width: 768px) and (prefers-reduced-motion: no-preference)');
+  let idle;
+  const rest = () => {
+    clearTimeout(idle);
+    if (!wanders.matches) { pupil.style.transform = ''; return; }
+    const angle = Math.random() * 2 * Math.PI;
+    const reach = Math.random() * 50;
+    pupil.style.transform = `translate(${Math.cos(angle) * reach}px, ${Math.sin(angle) * reach}px)`;
+    idle = setTimeout(rest, 600 + Math.random() * 1800);
+  };
   const lookAt = (x, y) => {
     const r = eye.getBoundingClientRect();
     const dx = x - (r.left + r.width / 2);
@@ -71,14 +101,15 @@
     const reach = 50 * Math.min(1, dist / 80); // SVG user units: eye hole r≈150, pupil r=67
     pupil.style.transform = `translate(${(dx / dist) * reach}px, ${(dy / dist) * reach}px)`;
   };
-  document.addEventListener('pointermove', (e) => {
+  const follow = (e) => {
     lookAt(e.clientX, e.clientY);
-    if (e.pointerType !== 'mouse') {
-      clearTimeout(settle);
-      settle = setTimeout(() => { pupil.style.transform = ''; }, 1500);
-    }
-  });
-  document.addEventListener('pointerdown', (e) => lookAt(e.clientX, e.clientY));
+    clearTimeout(idle);
+    if (e.pointerType !== 'mouse' || wanders.matches) idle = setTimeout(rest, 1500);
+  };
+  document.addEventListener('pointermove', follow);
+  document.addEventListener('pointerdown', follow);
+  wanders.addEventListener('change', rest);
+  rest();
 
   setActive(fromHash());
 })();

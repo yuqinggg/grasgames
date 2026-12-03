@@ -161,7 +161,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
 }
 .mascot__bird { width: clamp(72px, 7vw, 120px); height: auto; overflow: visible; }
 .mascot__body, .mascot__pupil { fill: var(--pine); }
-.mascot__eye { fill: none; }
+.mascot__eye { fill: var(--white); }
 .mascot__pupil { transition: transform .15s ease-out; }
 .mascot__bubble {
   margin-bottom: 40%;
@@ -269,6 +269,48 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
   color: inherit;
 }
 .panel__text { max-width: 470px; margin-top: 30px; font-size: var(--fs-story); line-height: 1.55; opacity: .86; }
+
+/* About panel: the whole story scrolls inside it */
+.panel__content--scroll { display: block; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; padding-bottom: 40px; }
+.panel__content--scroll::-webkit-scrollbar { display: none; } /* older Safari */
+/* dark fade at the bottom hinting at more to read, until scrolling starts */
+.panel[data-slug="about"]::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  height: 160px;
+  /* darker than Deep Table, so the Clüb tab still reads against it */
+  background: linear-gradient(transparent, color-mix(in srgb, var(--deep-pine) 40%, black));
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .3s;
+}
+.panel[data-slug="about"].panel--open:not(.panel--scrolled)::before { opacity: 1; }
+/* floating "scroll down" hint, shown with the fade */
+.scroll-cue {
+  position: absolute;
+  left: calc(50% - 16px);
+  bottom: 56px;
+  z-index: 1;
+  width: 32px;
+  height: 32px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .3s;
+  animation: cue-float 1.6s ease-in-out infinite;
+}
+.panel--open:not(.panel--scrolled) .scroll-cue { opacity: 1; }
+@keyframes cue-float { 50% { transform: translateY(8px); } }
+.story { max-width: 620px; margin-top: 28px; }
+.story p { margin-top: 18px; font-size: var(--fs-story); line-height: 1.55; }
+.story h3 { margin: 48px 0 0; font-family: var(--font-display); font-size: clamp(28px, 3vw, 44px); line-height: 1; color: inherit; }
+.story__quote { margin-top: 36px; padding: 28px; border-radius: 4px 28px 4px 4px; background: var(--deep-pine); }
+.story__quote .dots { color: var(--sage); }
+.story .story__quote p { font-family: var(--font-display); font-size: clamp(22px, 2.4vw, 32px); line-height: 1.15; }
+.story__card { display: block; margin-top: 28px; padding: 24px; border-radius: 4px 28px 4px 4px; background: var(--deep-pine); line-height: 1.5; }
+.story__card strong { display: block; margin-bottom: 8px; font-family: var(--font-display); font-size: 24px; }
+.story__card:hover strong { text-decoration: underline; }
 
 /* Contact links in the Contact panel: address on its own row, handles wrap beneath */
 .contacts { display: flex; flex-wrap: wrap; gap: 4px 24px; max-width: 520px; margin-top: 22px; font-size: var(--fs-body); line-height: 1.4; }
@@ -422,6 +464,13 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
   .hero__header { padding-right: var(--rail-width); } /* keeps the headline out from under the tabs */
   /* clears the tabs of the bands to the right */
   .panel__content { inset: 35px calc(var(--rail-width) + 5 * var(--band-w) + 24px) 8% 6%; }
+  .panel__tab { transition: translate .5s, visibility .5s; }
+  .homepage--reading .hero--collapsed,
+  .homepage--reading .panel:not(.panel--open) { flex-basis: 0; }
+  .homepage--reading .panel--open ~ .panel .panel__tab { translate: var(--rail-width) 0; }
+  .homepage--reading .panel:not(.panel--open) .panel__tab { visibility: hidden; }
+  .panel .panel__content--scroll { top: 0; bottom: 0; padding-top: 35px; }
+  .scroll-cue { bottom: 20px; } /* no tabs underneath here: sit in the darkest part, off the text */
 }
 
 /* Mobile */
@@ -483,6 +532,15 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
   .contacts li + li { flex: 0 0 calc(50% - 9px); } /* handles as a tidy 2×2 */
   .contacts + .text-link { margin-top: 4px; padding: 10px 0; }
   .modal { padding: 45px 28px; }
+  .panel { transition: flex .5s, min-height .5s; }
+  .panel__tab { transition: translate .5s, visibility .5s; }
+  .story p { font-size: 14px; }
+  .homepage--reading .hero--collapsed,
+  .homepage--reading .panel[data-slug]:not(.panel--open) { flex: 0 0 0; min-height: 0; }
+  .homepage--reading .panel:not(.panel--open) .panel__tab { translate: 0 var(--tab-h); visibility: hidden; }
+  .homepage--reading .panel--open { flex-basis: 100svh; }
+  .panel__content--scroll { bottom: 0; padding-bottom: 60px; }
+  .homepage--reading .panel__content--scroll { top: 0; padding-top: 24px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

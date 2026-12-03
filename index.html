@@ -22,7 +22,7 @@
             <path d="M1055.69,124.05c4.15-16.68-8-32.98-25.16-33.78l-403.44-18.76c-177.12-7.2-305.7,58.91-377.1,158.54v-.07S19.13,302.04,19.13,302.04c-18.5,5.78-25.22,28.49-12.83,43.4l120.78,145.4,146.47,172.21c20.16,22.33,43.38,42.47,69.28,59.97l25.68,105.76c4.45,18.32,25.73,26.71,41.44,16.31,41.32-27.35,88.27-42.26,140.22-37.72,103,9.01,168.12,82.71,159.89,176.82-8.08,92.34-83.39,155.54-184.61,146.68-70.47-6.16-124.49-45.68-152.42-107.04-17.07-37.51-61.39-53.91-98.39-35.76l-45.08,22.12c-34.4,16.88-49.96,57.67-35.11,92.99,50.47,120.05,163.46,202.7,316.3,216.07,225.53,19.73,390.3-125.11,406.61-311.57,8.09-92.5-21.32-173.93-76.74-235.48-14.26-15.84-11.72-40.62,5.43-53.28,77.79-57.42,128.81-143.45,137.61-244.04,7.77-88.79-19.14-169.88-72.61-233.6l86.73,13.17c13.9,2.11,27.12-6.71,30.52-20.35l27.38-110.06ZM570.67,614.12c-103-9.01-172.83-90.27-163.97-191.5,8.7-99.44,91.9-170.9,194.89-161.89,103,9.01,174.3,93.98,165.59,193.43-8.86,101.22-93.52,168.97-196.51,159.96Z"/>
           </svg>
         </a>
-        <p class="hero__shout">Let’s play<span class="hero__shout-dot">.</span></p>
+        <p class="hero__shout" hidden>Let’s play<span class="hero__shout-dot">.</span></p>
         <nav class="nav" aria-label="Main navigation">
           <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
             <span class="nav__bar"></span>
@@ -55,12 +55,12 @@
 
       <button class="pick-tab" type="button" data-pick hidden>Book a table</button>
 
-      <!-- Logo mark (design/grasgameslogo01.svg). .mascot__eye is an invisible circle over the eye hole, used to aim the pupil -->
+      <!-- Logo mark (design/grasgameslogo01.svg). .mascot__eye is the eye white: drawn behind the body, slightly larger than the hole; also used to aim the pupil -->
       <button class="mascot" type="button" data-pick aria-label="Need help? Ask us">
         <span class="mascot__bubble" aria-hidden="true">Need help?</span>
         <svg class="mascot__bird" viewBox="0 0 905.92 803.21" aria-hidden="true">
+          <circle class="mascot__eye" cx="503" cy="314" r="165"/>
           <path class="mascot__body" d="M905.21,45.51c3.56-14.3-6.86-28.28-21.58-28.97L537.7.46c-151.87-6.17-262.13,50.52-323.35,135.95v-.06S16.41,198.14,16.41,198.14c-15.87,4.95-21.63,24.43-11,37.21l103.57,124.68,125.59,147.66c17.29,19.15,37.2,36.42,59.4,51.42l58.92,242.61c153.71,0,297.47,1.49,433.73,1.49,6.94-79.32-18.28-149.14-65.81-201.92-12.23-13.58-10.05-34.83,4.66-45.69,66.7-49.23,110.45-123,118-209.26,6.66-76.13-16.41-145.66-62.26-200.31l74.36,11.29c11.92,1.81,23.26-5.75,26.17-17.45l23.48-94.37ZM489.33,465.73c-88.32-7.73-148.2-77.41-140.6-164.2,7.46-85.27,78.8-146.54,167.11-138.81,88.32,7.73,149.45,80.59,141.99,165.86-7.59,86.79-80.19,144.88-168.5,137.16Z"/>
-          <circle class="mascot__eye" cx="503" cy="314" r="150"/>
           <circle class="mascot__pupil" cx="473.17" cy="303.4" r="67"/>
         </svg>
       </button>
@@ -138,16 +138,44 @@
         <span class="panel__label">About</span>
         <span class="panel__symbol" aria-hidden="true">+</span>
       </button>
-      <div class="panel__content" id="panel-4" inert>
+      <div class="panel__content panel__content--scroll" id="panel-4" tabindex="0" inert>
         <p class="eyebrow">05 — Playfully offbeat, seriously welcoming</p>
-        <div class="panel__story">
+        <div class="panel__story story">
           <h2 class="panel__title">Everyone gets a seat at the table.</h2>
-          <p class="panel__text">At Grås Games, we believe that tabletop games are so much more than just entertainment. They are experiences that bring people together, spark creativity, encourage discovery, and create meaningful connections.</p>
-          <a class="text-link" href="about/">Our story
-            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M5 14h17M15 6l8 8-8 8" stroke="currentColor" stroke-width="1.6"/></svg>
+          <p>At Grås Games, we believe that tabletop games are so much more than just entertainment. They are experiences that bring people together, spark creativity, encourage discovery, and create meaningful connections.</p>
+          <p>From a humble side project, this personal endeavour to help fellow enthusiasts has since grown into something much bigger. Today, Grås Games operates as a social enterprise built around a love for tabletop games, the arts, the environment, and the passionate community that supports us.</p>
+          <p>Through our services, we dedicate our efforts to enrich lives through accessible &amp; inclusive gaming, acting as a nexus for under-served &amp; marginalised communities, independent creatives –artists, designers &amp; publishers–, and everyone in the ecosystem.</p>
+          <aside class="story__quote">
+            <div class="dots" aria-hidden="true"></div>
+            <p>Our goal is simple: to make the wonderful world of tabletop gaming more accessible, inclusive, and meaningful to everyone.</p>
+          </aside>
+          <h3>Our story</h3>
+          <p>Our story starts in 2018, as an individual exploratory initiative, long before Grås Games was officially established.</p>
+          <p>Through online communities and forums, we helped fellow gaming enthusiasts from all around the world source and ship games, particularly titles from Asian publishers that were not readily available to international audiences.</p>
+          <p>We felt that there were so many wonderful games being created, especially by smaller and independent publishers, that simply weren’t reaching the wider tabletop gaming community. Even for those who knew about these titles, getting their hands on a copy was often a challenge.</p>
+          <p>What started as a way to bridge that gap gradually developed into a personalised sourcing service, followed by small-volume imports and distribution to Singapore and beyond.</p>
+          <p>Over time, our journey expanded beyond simply bringing games to people. We wanted to create opportunities for people to discover, experience, and connect through them.</p>
+          <p>Today, Grås Games has grown to encompass curated gaming spaces, community events, creative services, and a growing network of publishers, designers, artists, and fellow enthusiasts, and we’re still growing.</p>
+          <h3>Beyond the board</h3>
+          <p>Unlike a typical retailer, distributor, or board game cafe, we aspire to be a service-focused platform that connects different parts of the tabletop gaming community and ecosystem.</p>
+          <p>Our Design-to-Table Approach shines a well-deserved spotlight on interesting and unique titles by both established and independent publishers.</p>
+          <p>This way, not only are we able to help gamers discover a new side to games, we are also able to focus on the hard work behind production, and feature the designers, creators, studios, publishers, and manufacturers behind the game.</p>
+          <h3>Our impact</h3>
+          <p>We organise community gaming sessions, game introductions, and showcases, and strive to make our spaces and activities more accessible. This includes providing complimentary gaming opportunities for individuals who may otherwise find it difficult to participate due to financial constraints.</p>
+          <p>We also hope to serve as a platform for independent artists, designers, and other creatives to share their work, gain exposure, and connect with a wider audience.</p>
+          <p>To us, social impact isn’t something separate from what we do. It is an integral part of why we do it.</p>
+          <a class="story__card" href="about/impact.html">
+            <strong>How we play with purpose</strong>
+            <span>Community Nights, Clüb Passes, matching players across generations, and how we keep our footprint small.</span>
           </a>
+          <h3>What’s next?</h3>
+          <p>There is still so much we hope to do.</p>
+          <p>We want to introduce more people to the diversity of tabletop gaming, build stronger connections with publishers and creators, expand our creative services, and make it easier for enthusiasts to discover and access games through our upcoming online platform.</p>
+          <p>We also hope to continue growing our community initiatives, creating more opportunities for people to connect, participate, and experience the joy of play.</p>
+          <p>Ultimately, we want Grås Games to be a bridge between different communities: publishers and players, creators and communities, and people from all walks of life.</p>
         </div>
       </div>
+      <svg class="scroll-cue" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 5v17M6 15l8 8 8-8" stroke="currentColor" stroke-width="1.6"/></svg>
     </section>
 
     <section class="panel panel--sage" data-slug="contact" aria-labelledby="tab-5">
