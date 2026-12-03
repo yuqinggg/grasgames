@@ -434,10 +434,9 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
   .hero__text { font-size: 12px; max-width: 240px; }
   .round-arrow { width: 38px; height: 38px; }
   .pick-tab { font-size: 15px; bottom: 20px; padding: 18px 9px 18px 12px; }
-  /* sits on the bottom edge, over Cafe's pine field; fixed so the hero doesn't clip it */
-  .mascot { position: fixed; top: auto; right: 4%; bottom: 0; z-index: 7; color: var(--white); }
+  /* sits on the bottom edge, over Cafe's sage field; fixed so the hero doesn't clip it */
+  .mascot { position: fixed; top: auto; right: 4%; bottom: 0; z-index: 7; }
   .mascot__bird { width: 104px; }
-  .mascot__body, .mascot__pupil { fill: var(--white); }
   .mascot__bubble { font-size: 14px; padding: 8px 14px; margin-bottom: 16px; }
   /* Folder tabs: each panel is a coloured band with a trapezoid tab standing above it, in two rows of three:
      Cafe, Store, Atelier in front; Clüb, About, FAQs behind. Each tab steps up and sits further back than the last. */
