@@ -208,7 +208,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
 .panel[data-slug="atelier"] { --i: 2; }
 .panel[data-slug="club"] { --i: 3; }
 .panel[data-slug="about"] { --i: 4; }
-.panel[data-slug="faqs"] { --i: 5; }
+.panel[data-slug="contact"] { --i: 5; }
 
 .panel__tab {
   position: absolute;
@@ -269,6 +269,15 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
   color: inherit;
 }
 .panel__text { max-width: 470px; margin-top: 30px; font-size: var(--fs-story); line-height: 1.55; opacity: .86; }
+
+/* Contact links in the Contact panel: address on its own row, handles wrap beneath */
+.contacts { display: flex; flex-wrap: wrap; gap: 4px 24px; max-width: 520px; margin-top: 22px; font-size: var(--fs-body); line-height: 1.4; }
+.contacts li:first-child { flex-basis: 100%; }
+.contacts li:first-child a { align-items: flex-start; }
+.contacts a { display: inline-flex; align-items: center; gap: 10px; min-height: 36px; }
+.contacts a:hover { text-decoration: underline; }
+.contacts a:focus-visible { outline-offset: 2px; }
+.contacts svg { flex-shrink: 0; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Paper grain so flat colours read as printed card */
 .panel::after {
@@ -439,7 +448,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
   .mascot__bird { width: 104px; }
   .mascot__bubble { font-size: 14px; padding: 8px 14px; margin-bottom: 16px; }
   /* Folder tabs: each panel is a coloured band with a trapezoid tab standing above it, in two rows of three:
-     Cafe, Store, Atelier in front; Clüb, About, FAQs behind. Each tab steps up and sits further back than the last. */
+     Cafe, Store, Atelier in front; Clüb, About, Contact behind. Each tab steps up and sits further back than the last. */
   .panel { order: calc(6 - var(--i)); z-index: calc(6 - var(--i)); flex: 0 0 var(--band-h); min-height: var(--band-h); overflow: visible; transition: flex .5s; }
   .panel__tab {
     inset: auto;
@@ -457,7 +466,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
   .panel__label { position: static; writing-mode: horizontal-tb; transform: none; font-size: 16px; }
   .panel[data-slug="cafe"], .panel[data-slug="club"] { --col: 0; }
   .panel[data-slug="store"], .panel[data-slug="about"] { --col: 1; }
-  .panel[data-slug="atelier"], .panel[data-slug="faqs"] { --col: 2; }
+  .panel[data-slug="atelier"], .panel[data-slug="contact"] { --col: 2; }
   .panel[data-slug="club"]:not(.panel--open) { flex-basis: calc(var(--band-h) + var(--row-gap)); }
   .hero:not(.hero--collapsed) ~ .panel[data-slug="cafe"] { flex-basis: var(--base-h); }
   .panel__index, .panel__symbol { display: none; }
@@ -469,6 +478,10 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
   .panel__text { font-size: 14px; margin-top: 20px; }
   .panel__content .eyebrow { font-size: 10px; }
   .text-link { font-size: 15px; margin-top: 10px; }
+  .contacts { gap: 0 18px; margin-top: 12px; font-size: 13px; line-height: 1.35; }
+  .contacts a { min-height: 32px; }
+  .contacts li + li { flex: 0 0 calc(50% - 9px); } /* handles as a tidy 2×2 */
+  .contacts + .text-link { margin-top: 4px; padding: 10px 0; }
   .modal { padding: 45px 28px; }
 }
 
