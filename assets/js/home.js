@@ -9,28 +9,32 @@
   const slugs = panels.map((p) => p.dataset.slug);
   let active = null;
 
-  // The About panel is one long scroll: down fills the screen, up brings the tabs back.
+  // Reading panels are one long scroll: down fills the screen, up brings the tabs back.
   const page = document.querySelector('.homepage');
-  const reader = document.querySelector('.panel__content--scroll');
-  let lastTop = 0;
   const setReading = (on) => page.classList.toggle('homepage--reading', on);
-  reader.addEventListener('scroll', () => {
-    const top = reader.scrollTop;
-    const atEnd = top >= reader.scrollHeight - reader.clientHeight - 2;
-    // the fade and arrow go once scrolling starts (or if there is nothing to scroll)
-    reader.parentElement.classList.toggle('panel--scrolled', top > 8 || atEnd);
-    if (top > 0 && Math.abs(top - lastTop) < 6) return;
-    const down = top > lastTop;
-    lastTop = top;
-    // growing to full screen can pull scrollTop back at the very end; that isn't an upward scroll
-    if (down && top > 24) setReading(true);
-    else if (top <= 0 || (!down && !atEnd)) setReading(false);
-  }, { passive: true });
+  document.querySelectorAll('.panel__content--scroll').forEach((reader) => {
+    let lastTop = 0;
+    reader.addEventListener('scroll', () => {
+      // a late scroll from a tab being left (e.g. via its Contact link) must not hide the next one's tabs
+      if (!reader.parentElement.classList.contains('panel--open')) return;
+      const top = reader.scrollTop;
+      const atEnd = top >= reader.scrollHeight - reader.clientHeight - 2;
+      // the fade and arrow go once scrolling starts (or if there is nothing to scroll)
+      reader.parentElement.classList.toggle('panel--scrolled', top > 8 || atEnd);
+      if (top > 0 && Math.abs(top - lastTop) < 6) return;
+      const down = top > lastTop;
+      lastTop = top;
+      // growing to full screen can pull scrollTop back at the very end; that isn't an upward scroll
+      if (down && top > 24) setReading(true);
+      else if (top <= 0 || (!down && !atEnd)) setReading(false);
+    }, { passive: true });
+  });
 
   const setActive = (index) => {
     active = index;
     setReading(false);
-    if (panels[index]?.contains(reader)) reader.scrollTop = lastTop = 0;
+    const reader = panels[index]?.querySelector('.panel__content--scroll');
+    if (reader) reader.scrollTop = 0; // reopen from the top
     hero.classList.toggle('hero--collapsed', index !== null);
     homeTab.hidden = index === null;
     document.title = index === null ? baseTitle : `${panels[index].querySelector('.panel__label').textContent} — Gras Games`;
