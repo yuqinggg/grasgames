@@ -475,8 +475,9 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
 
 /* Mobile */
 @media (max-width: 768px) {
-  /* --row-gap: extra band between the two tab rows; --base-h: Cafe's colour field under the mascot */
-  :root { --tab-h: 30px; --band-h: 11px; --head-h: 44px; --row-gap: 18px; --base-h: clamp(96px, 16svh, 150px); }
+  /* --row-gap: extra band between the two tab rows; --base-h: Cafe's colour field under the mascot,
+     a quarter of the screen but less on short phones so the hero copy stays clear of the logo */
+  :root { --tab-h: 30px; --band-h: 11px; --head-h: 44px; --row-gap: 18px; --base-h: max(96px, min(25svh, 100svh - 500px)); }
   body { overflow: auto; }
   .homepage { flex-direction: column; }
   .hero { min-height: calc(100svh - 5 * var(--band-h) - var(--row-gap) - var(--base-h)); flex: 1 0 auto; transition: flex .5s, min-height .5s; } /* same timing as .panel */
