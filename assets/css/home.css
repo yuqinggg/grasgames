@@ -314,9 +314,33 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
 .story .story__break { margin-top: 40px; }
 .story p a { text-decoration: underline; text-underline-offset: 3px; }
 .story h3 { margin: 48px 0 0; font-family: var(--font-display); font-size: clamp(28px, 3vw, 44px); line-height: 1; color: inherit; }
-.story__quote { margin-top: 36px; padding: 28px; border-radius: 4px 28px 4px 4px; background: var(--deep-pine); }
-.story__quote .dots { color: var(--sage); }
-.story .story__quote p { font-family: var(--font-display); font-size: clamp(22px, 2.4vw, 32px); line-height: 1.15; }
+/* the quote is a square sticky note: tilted, taped on, one corner lifting */
+.story__quote {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: min(100% - 24px, 340px);
+  aspect-ratio: 1;
+  margin: 52px auto 20px;
+  padding: 24px;
+  border-radius: 3px 3px 34px 3px / 3px 3px 12px 3px;
+  background: var(--paper);
+  color: var(--deep-pine);
+  box-shadow: 6px 14px 22px color-mix(in srgb, black 35%, transparent);
+  rotate: -3deg;
+}
+.story__quote::before {
+  content: "";
+  position: absolute;
+  top: -13px;
+  left: calc(50% - 52px);
+  width: 104px;
+  height: 28px;
+  background: color-mix(in srgb, var(--sage) 80%, transparent);
+  rotate: 4deg;
+}
+.story .story__quote p { font-family: var(--font-display); font-size: clamp(17px, 5.6vw, 26px); line-height: 1.18; }
 .story__card { display: block; margin-top: 28px; padding: 24px; border-radius: 4px 28px 4px 4px; background: var(--deep-pine); line-height: 1.5; }
 .story__card strong { display: block; margin-bottom: 8px; font-family: var(--font-display); font-size: 24px; }
 .story__card:hover strong { text-decoration: underline; }
