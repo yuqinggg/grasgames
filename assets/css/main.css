@@ -163,6 +163,7 @@ main {
   color: inherit;
   text-decoration: none;
 }
+.text-link[hidden] { display: none; } /* the flex display above would otherwise override hidden */
 .text-link svg { transition: transform .2s; }
 .text-link:hover svg { transform: translateX(5px); }
 
