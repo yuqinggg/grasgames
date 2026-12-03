@@ -417,10 +417,11 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
 
 /* Mobile */
 @media (max-width: 768px) {
-  :root { --tab-h: 28px; --band-h: 10px; --head-h: 44px; }
+  /* --row-gap: extra band between the two tab rows; --base-h: Cafe's colour field under the mascot */
+  :root { --tab-h: 30px; --band-h: 11px; --head-h: 44px; --row-gap: 18px; --base-h: clamp(96px, 16svh, 150px); }
   body { overflow: auto; }
   .homepage { flex-direction: column; }
-  .hero { min-height: calc(100svh - 6 * var(--band-h)); flex: 1 0 auto; transition: flex .5s, min-height .5s; } /* same timing as .panel */
+  .hero { min-height: calc(100svh - 5 * var(--band-h) - var(--row-gap) - var(--base-h)); flex: 1 0 auto; transition: flex .5s, min-height .5s; } /* same timing as .panel */
   .hero::before { display: none; }
   .hero__header { inset: 22px 22px auto; flex-direction: row; align-items: center; gap: 10px; }
   .hero__shout { font-size: 11vw; }
@@ -433,18 +434,18 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
   .hero__text { font-size: 12px; max-width: 240px; }
   .round-arrow { width: 38px; height: 38px; }
   .pick-tab { font-size: 15px; bottom: 20px; padding: 18px 9px 18px 12px; }
-  /* perched above the folder tabs, on the right */
-  .mascot { top: auto; right: 6%; bottom: calc(var(--tab-h) + 22px); }
-  .mascot__bird { width: 64px; }
-  .mascot__bubble { font-size: 14px; padding: 6px 11px; margin-bottom: 28px; }
-  /* Folder tabs: each panel is a coloured band with a trapezoid tab standing above it, side by side. Cafe is
-     the lowest and in front; each later tab steps up and sits further back, FAQs highest. */
+  /* sits on the bottom edge, over Cafe's sage field; fixed so the hero doesn't clip it */
+  .mascot { position: fixed; top: auto; right: 4%; bottom: 0; z-index: 7; }
+  .mascot__bird { width: 104px; }
+  .mascot__bubble { font-size: 14px; padding: 8px 14px; margin-bottom: 16px; }
+  /* Folder tabs: each panel is a coloured band with a trapezoid tab standing above it, in two rows of three:
+     Cafe, Store, Atelier in front; Clüb, About, FAQs behind. Each tab steps up and sits further back than the last. */
   .panel { order: calc(6 - var(--i)); z-index: calc(6 - var(--i)); flex: 0 0 var(--band-h); min-height: var(--band-h); overflow: visible; transition: flex .5s; }
   .panel__tab {
     inset: auto;
     top: calc(1px - var(--tab-h));
-    left: calc(var(--i) * 16.56%);
-    width: 17.2%;
+    left: calc(var(--col) * 33%);
+    width: 34%;
     height: var(--tab-h);
     flex-direction: row;
     justify-content: center;
@@ -453,9 +454,14 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
     clip-path: polygon(0 100%, 12% 0, 88% 0, 100% 100%);
   }
   .panel__tab:hover { background: inherit; filter: brightness(1.12); }
-  .panel__label { position: static; writing-mode: horizontal-tb; transform: none; font-size: 13px; }
+  .panel__label { position: static; writing-mode: horizontal-tb; transform: none; font-size: 16px; }
+  .panel[data-slug="cafe"], .panel[data-slug="club"] { --col: 0; }
+  .panel[data-slug="store"], .panel[data-slug="about"] { --col: 1; }
+  .panel[data-slug="atelier"], .panel[data-slug="faqs"] { --col: 2; }
+  .panel[data-slug="club"]:not(.panel--open) { flex-basis: calc(var(--band-h) + var(--row-gap)); }
+  .hero:not(.hero--collapsed) ~ .panel[data-slug="cafe"] { flex-basis: var(--base-h); }
   .panel__index, .panel__symbol { display: none; }
-  .panel--open { flex: 1 0 calc(100svh - var(--tab-h) - var(--head-h) - 5 * var(--band-h)); }
+  .panel--open { flex: 1 0 calc(100svh - var(--tab-h) - var(--head-h) - 5 * var(--band-h) - var(--row-gap)); }
   .hero--collapsed { min-height: calc(var(--tab-h) + var(--head-h)); flex: 0 0 calc(var(--tab-h) + var(--head-h)); }
   .home-tab { top: 8px; left: 20px; }
   .panel__content { inset: 30px 25px 44px; } /* clears the next folder's tab */
@@ -464,10 +470,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
   .panel__content .eyebrow { font-size: 10px; }
   .text-link { font-size: 15px; margin-top: 10px; }
   .modal { padding: 45px 28px; }
-}
-
-@media (max-width: 360px) {
-  .panel__label { font-size: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
