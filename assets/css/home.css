@@ -329,6 +329,12 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
 .panel__content--scroll .story { min-height: 100%; }
 .story .story__break { margin-top: 40px; }
 .story p a { text-decoration: underline; text-underline-offset: 3px; }
+.story ul,
+.story ol { margin-top: 12px; padding-left: 20px; list-style: disc; font-size: var(--fs-story); line-height: 1.55; }
+.story ol { list-style: decimal; }
+.story li { margin-top: 6px; }
+.story ol > li { margin-top: 24px; }
+.story li p { margin-top: 8px; }
 .story h3 { margin: 48px 0 0; font-family: var(--font-display); font-size: clamp(28px, 3vw, 44px); line-height: 1; color: inherit; }
 /* square sticky notes (quote and impact link): tilted, taped on, one corner lifting */
 .story__quote,
@@ -365,6 +371,12 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
 .story__card strong { display: block; margin-bottom: 10px; font-family: var(--font-display); font-size: clamp(18px, 5.6vw, 24px); line-height: 1.15; }
 .story__card span { font-size: clamp(13px, 3.7vw, 15px); }
 .story__card:hover strong { text-decoration: underline; }
+
+/* floats at the foot of the reader, and comes to rest after the last paragraph */
+.story__float { position: sticky; bottom: 0; z-index: 2; display: block; width: max-content; max-width: 100%; margin: 32px auto 0; padding: 12px 22px; border-radius: 999px; background: var(--deep-pine); color: var(--white); font-size: var(--fs-body); font-weight: 700; text-align: center; box-shadow: 0 6px 16px color-mix(in srgb, black 35%, transparent); }
+.story__float:hover { text-decoration: underline; }
+.story__float:focus-visible { outline-offset: 3px; outline-color: var(--deep-pine); }
+.panel__content:has(.story__float) + .scroll-cue { bottom: 120px; } /* sits above the button */
 
 /* Contact links in the Contact panel: address on its own row, handles wrap beneath */
 .contacts { display: flex; flex-wrap: wrap; gap: 4px 24px; max-width: 520px; margin-top: 22px; font-size: var(--fs-body); line-height: 1.4; }
@@ -610,7 +622,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
   .modal { padding: 45px 28px; }
   .panel { transition: flex .5s, min-height .5s; }
   .panel__tab { transition: translate .5s, visibility .5s; }
-  .story p { font-size: 14px; }
+  .story p, .story ul, .story ol { font-size: 14px; }
   .homepage--reading .hero--collapsed,
   .homepage--reading .panel[data-slug]:not(.panel--open) { flex: 0 0 0; min-height: 0; }
   .homepage--reading .panel:not(.panel--open) .panel__tab { translate: 0 var(--tab-h); visibility: hidden; }
