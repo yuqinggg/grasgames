@@ -198,10 +198,10 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
   color: var(--white);
   transition: flex var(--dur-panel) var(--ease-panel);
 }
-.panel--pine { background: var(--pine); }
-.panel--sage { background: var(--sage); color: var(--ink); }
-.panel--stamp { background: var(--stamp); }
-.panel--deep { background: var(--deep-pine); }
+.panel--pine { --card: var(--pine); background: var(--card); }
+.panel--sage { --card: var(--sage); background: var(--card); color: var(--ink); }
+.panel--stamp { --card: var(--stamp); background: var(--card); }
+.panel--deep { --card: var(--deep-pine); background: var(--card); }
 /* tab order, used to stagger the folder tabs */
 .panel[data-slug="cafe"] { --i: 0; }
 .panel[data-slug="store"] { --i: 1; }
@@ -291,6 +291,22 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
 .panel--stamp.panel--reader::before { background: linear-gradient(transparent, color-mix(in srgb, var(--stamp) 35%, black)); }
 /* a lighter shade on the sage panel, where the text is dark */
 .panel--sage.panel--reader::before { background: linear-gradient(transparent, color-mix(in srgb, var(--deep-pine) 60%, transparent)); }
+/* top fade once scrolled, so text melts away instead of being sliced. It is the panel's own paper
+   (not a darker shade), so the open folder still reads as one sheet with its tab */
+.panel--reader::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  height: 96px;
+  background-color: var(--card);
+  -webkit-mask-image: linear-gradient(black 25%, transparent);
+          mask-image: linear-gradient(black 25%, transparent);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .3s;
+}
+.panel--reader.panel--open.panel--below-top::after { opacity: 1; }
 /* floating "scroll down" hint, shown with the fade */
 .scroll-cue {
   position: absolute;
@@ -314,8 +330,9 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
 .story .story__break { margin-top: 40px; }
 .story p a { text-decoration: underline; text-underline-offset: 3px; }
 .story h3 { margin: 48px 0 0; font-family: var(--font-display); font-size: clamp(28px, 3vw, 44px); line-height: 1; color: inherit; }
-/* the quote is a square sticky note: tilted, taped on, one corner lifting */
-.story__quote {
+/* square sticky notes (quote and impact link): tilted, taped on, one corner lifting */
+.story__quote,
+.story__card {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -330,7 +347,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
   box-shadow: 6px 14px 22px color-mix(in srgb, black 35%, transparent);
   rotate: -3deg;
 }
-.story__quote::before {
+.story__quote::before,
+.story__card::before {
   content: "";
   position: absolute;
   top: -13px;
@@ -341,8 +359,11 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
   rotate: 4deg;
 }
 .story .story__quote p { font-family: var(--font-display); font-size: clamp(17px, 5.6vw, 26px); line-height: 1.18; }
-.story__card { display: block; margin-top: 28px; padding: 24px; border-radius: 4px 28px 4px 4px; background: var(--deep-pine); line-height: 1.5; }
-.story__card strong { display: block; margin-bottom: 8px; font-family: var(--font-display); font-size: 24px; }
+/* the second note is a little smaller and leans the other way */
+.story__card { width: min(100% - 48px, 290px); margin-top: 44px; padding: 20px; line-height: 1.4; rotate: 2.5deg; }
+.story__card::before { rotate: -5deg; }
+.story__card strong { display: block; margin-bottom: 10px; font-family: var(--font-display); font-size: clamp(18px, 5.6vw, 24px); line-height: 1.15; }
+.story__card span { font-size: clamp(13px, 3.7vw, 15px); }
 .story__card:hover strong { text-decoration: underline; }
 
 /* Contact links in the Contact panel: address on its own row, handles wrap beneath */
@@ -355,15 +376,30 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
 .contacts svg { flex-shrink: 0; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Paper stock on the coloured card: a mid-grey tile, so hard-light keeps each colour and only adds fibre.
-   Tabs inherit the image from their panel, but not the blend mode. Must stay after the colour shorthands. */
+   Must stay after the colour shorthands. */
 .panel,
+.panel__tab::before,
+.panel--reader::after,
 .story__quote,
 .story__card {
   background-image: url("../images/paper-grain.jpg");
   background-size: 900px auto;
   background-blend-mode: hard-light;
 }
-.panel__tab { background-blend-mode: hard-light; }
+
+/* Folder shadows. clip-path would cut off a tab's own shadow, so ::before draws the shape
+   and the button around it casts the shadow. Offsets are set per layout below; keep tab and band equal
+   (a box-shadow blur is twice the drop-shadow figure) so they read as one sheet. */
+.panel { box-shadow: var(--band-shadow, none); }
+.panel__tab { filter: drop-shadow(var(--tab-shadow, 0 0 transparent)); }
+.panel__tab::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--card);
+  clip-path: var(--tab-shape);
+}
 
 /* Side drawer (the dialog) */
 .modal {
@@ -479,17 +515,20 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
 /* Desktop + tablet folder tabs: the mobile idea turned on its side. Each panel is a thin coloured band
    on the right with a trapezoid tab standing out to its left, staggered top to bottom. */
 @media (min-width: 769px) {
-  :root { --band-w: 12px; }
+  :root { --band-w: 12px; --tab-shadow: -3px 1px 4px color-mix(in srgb, black 40%, transparent); --band-shadow: -3px 1px 8px color-mix(in srgb, black 40%, transparent); }
   .panel { flex: 0 0 var(--band-w); overflow: visible; }
   .panel__tab {
     inset: calc(2.5% + var(--i) * 16.2%) auto auto calc(1px - var(--rail-width));
     width: var(--rail-width);
     height: 14%;
     justify-content: center;
-    background: inherit;
-    clip-path: polygon(100% 0, 0 14px, 0 calc(100% - 14px), 100% 100%);
+    background: none;
+    --tab-shape: polygon(100% 0, 0 14px, 0 calc(100% - 14px), 100% 100%);
+    clip-path: inset(-10px 0 -10px -10px); /* no shadow across the join, so tab and band read as one sheet */
   }
-  .panel__tab:hover { background: inherit; filter: brightness(1.12); }
+  /* start the grain where the panel's grain would be at this spot */
+  .panel__tab::before { background-position: calc(var(--rail-width) - 1px) calc((2.5svh + var(--i) * 16.2svh) * -1); }
+  .panel__tab:hover { background: none; filter: brightness(1.12) drop-shadow(var(--tab-shadow)); }
   .panel__label { position: static; font-size: clamp(12px, min(1.2vw, 2.4vh), 20px); }
   .panel__index, .panel__symbol { display: none; }
   .panel--open { flex: 1 0 0; }
@@ -510,7 +549,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
 @media (max-width: 768px) {
   /* --row-gap: extra band between the two tab rows; --base-h: Cafe's colour field under the mascot,
      a quarter of the screen but less on short phones so the hero copy stays clear of the logo */
-  :root { --tab-h: 30px; --band-h: 11px; --head-h: 44px; --row-gap: 18px; --base-h: max(96px, min(25svh, 100svh - 500px)); }
+  :root { --tab-h: 30px; --band-h: 11px; --head-h: 44px; --row-gap: 18px; --base-h: max(96px, min(25svh, 100svh - 500px));
+    --tab-shadow: 0 -2px 4px color-mix(in srgb, black 40%, transparent); --band-shadow: 0 -2px 8px color-mix(in srgb, black 40%, transparent); }
   body { overflow: auto; }
   .homepage { flex-direction: column; }
   .hero { min-height: calc(100svh - 5 * var(--band-h) - var(--row-gap) - var(--base-h)); flex: 1 0 auto; transition: flex .5s, min-height .5s; } /* same timing as .panel */
@@ -542,10 +582,12 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
     flex-direction: row;
     justify-content: center;
     align-items: center;
-    background: inherit;
-    clip-path: polygon(0 100%, 12% 0, 88% 0, 100% 100%);
+    background: none;
+    --tab-shape: polygon(0 100%, 12% 0, 88% 0, 100% 100%);
+    clip-path: inset(-10px -10px 0 -10px); /* no shadow across the join, so tab and band read as one sheet */
   }
-  .panel__tab:hover { background: inherit; filter: brightness(1.12); }
+  .panel__tab::before { background-position: calc(var(--col) * -33vw) calc(var(--tab-h) - 1px); }
+  .panel__tab:hover { background: none; filter: brightness(1.12) drop-shadow(var(--tab-shadow)); }
   .panel__label { position: static; writing-mode: horizontal-tb; transform: none; font-size: 16px; }
   .panel[data-slug="cafe"], .panel[data-slug="club"] { --col: 0; }
   .panel[data-slug="store"], .panel[data-slug="about"] { --col: 1; }
@@ -574,8 +616,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
   .homepage--reading .panel:not(.panel--open) .panel__tab { translate: 0 var(--tab-h); visibility: hidden; }
   .homepage--reading .panel--open ~ .panel .panel__tab { translate: none; } /* already off the top */
   .homepage--reading .panel--open { flex-basis: 100svh; }
-  .panel__content--scroll { bottom: 0; padding-bottom: 60px; }
-  .homepage--reading .panel__content--scroll { top: 0; padding-top: 24px; }
+  .panel__content--scroll { top: 0; bottom: 0; padding-top: 30px; padding-bottom: 60px; }
+  .homepage--reading .panel__content--scroll { padding-top: 24px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

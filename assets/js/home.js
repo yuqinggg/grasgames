@@ -21,6 +21,7 @@
       const atEnd = top >= reader.scrollHeight - reader.clientHeight - 2;
       // the fade and arrow go once scrolling starts (or if there is nothing to scroll)
       reader.parentElement.classList.toggle('panel--scrolled', top > 8 || atEnd);
+      reader.parentElement.classList.toggle('panel--below-top', top > 8); // shows the top fade
       if (top > 0 && Math.abs(top - lastTop) < 6) return;
       const down = top > lastTop;
       lastTop = top;
