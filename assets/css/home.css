@@ -79,6 +79,18 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
   opacity: .06;
   pointer-events: none;
 }
+/* one sheet: headline first, about text below it, hidden behind the tabs until scrolled */
+.hero__scroll { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; scroll-snap-type: y mandatory; } /* a small scroll jumps between headline and text */
+.hero__intro, .hero__about { scroll-snap-align: start; }
+.hero__scroll::-webkit-scrollbar { display: none; }
+@media (prefers-reduced-motion: no-preference) { .hero__scroll { scroll-behavior: smooth; } }
+.hero__intro { position: relative; height: 100%; }
+.hero__about { min-height: 100%; padding: 64px 4.5% 96px 7.1%; font-size: var(--fs-body); line-height: 1.55; color: var(--pine); }
+.hero__about:focus { outline: none; } /* only focused by script, after the i button scrolls here */
+.hero__about > * { max-width: 640px; }
+.hero__about p { margin: 0 0 16px; }
+.hero__about ol { margin: 0; padding-left: 20px; }
+.hero__about li + li { margin-top: 8px; }
 .hero__header {
   position: absolute;
   inset: var(--space-header-y) var(--space-header-x) auto var(--space-header-x);
@@ -101,7 +113,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
 .hero__shout-dot { color: var(--stamp); }
 
 .hero__copy { position: absolute; left: 7.1%; right: 4.5%; bottom: 7%; }
-.hero__copy > .eyebrow { margin-bottom: 25px; }
 .hero__title {
   font-family: var(--font-display);
   font-size: var(--fs-h1);
@@ -112,8 +123,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
 }
 .hero__footer {
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 30px;
   margin-top: 34px;
 }
@@ -129,7 +140,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
   place-items: center;
   transition: background .2s, color .2s, transform .2s;
 }
-.round-arrow:hover { background: var(--pine); color: var(--white); transform: rotate(-35deg); }
+.round-arrow:hover { background: var(--pine); color: var(--white); }
 
 .pick-tab {
   position: absolute;
@@ -182,8 +193,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
 
 .hero--collapsed { flex: 0 0 var(--rail-width); }
 .hero--collapsed::before,
-.hero--collapsed .hero__header,
-.hero--collapsed .hero__copy,
+.hero--collapsed .hero__scroll,
 .hero--collapsed .pick-tab,
 .hero--collapsed .mascot { visibility: hidden; opacity: 0; }
 
@@ -220,7 +230,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
   transition: background .2s;
   z-index: 1;
 }
-.panel__tab:hover { background: rgba(255,254,250,.1); }
 .panel__index { padding-top: 23px; font-size: var(--fs-index); font-weight: 700; opacity: 0; transition: opacity .2s; }
 .panel__label {
   position: absolute;
@@ -232,6 +241,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
   line-height: 1;
   white-space: nowrap;
   letter-spacing: -.02em;
+  transition: translate .25s cubic-bezier(.34, 1.56, .64, 1); /* slight spring */
 }
 .panel__symbol {
   position: absolute;
@@ -375,6 +385,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
 /* floats at the foot of the reader, and comes to rest after the last paragraph */
 .story__float { position: sticky; bottom: 0; z-index: 2; display: block; width: max-content; max-width: 100%; margin: 32px auto 0; padding: 12px 22px; border-radius: 999px; background: var(--deep-pine); color: var(--white); font-size: var(--fs-body); font-weight: 700; text-align: center; box-shadow: 0 6px 16px color-mix(in srgb, black 35%, transparent); }
 .story__float:hover { text-decoration: underline; }
+.panel__story a[target="_blank"]:not(.story__float)::after { content: ""; display: inline-block; width: 0.8em; height: 0.8em; margin-left: 0.25em; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 2h5v5M14 2 7.5 8.5M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 2h5v5M14 2 7.5 8.5M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5'/%3E%3C/svg%3E") center / contain no-repeat; } /* external-link icon on in-text links that open a new tab */
+.story__float-icon { display: inline-block; vertical-align: -1px; margin-left: 4px; }
 .story__float:focus-visible { outline-offset: 3px; outline-color: var(--deep-pine); }
 .panel__content:has(.story__float) + .scroll-cue { bottom: 120px; } /* sits above the button */
 
@@ -466,9 +478,9 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
   .hero__header { inset: 25px 20px auto; flex-direction: column; gap: 40px; }
   .hero__shout { font-size: 13vw; }
   .hero__copy { left: 14%; right: 6%; bottom: 7%; }
+  .hero__about { padding-left: 14%; padding-right: 6%; }
   .hero__title { font-size: 10vw; }
-  .hero__copy > .eyebrow { font-size: 10px; max-width: 260px; }
-  .hero__footer { flex-direction: column; align-items: flex-start; gap: 20px; margin-top: 25px; }
+  .hero__footer { gap: 20px; margin-top: 25px; }
   .hero__text { font-size: 14px; max-width: 300px; }
   .pick-tab { font-size: 18px; }
   .panel__content { left: calc(var(--rail-width) + 20px); right: 20px; }
@@ -540,7 +552,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
   }
   /* start the grain where the panel's grain would be at this spot */
   .panel__tab::before { background-position: calc(var(--rail-width) - 1px) calc((2.5svh + var(--i) * 16.2svh) * -1); }
-  .panel__tab:hover { background: none; filter: brightness(1.12) drop-shadow(var(--tab-shadow)); }
+  .panel__tab:hover .panel__label { translate: -7px 0; } /* nudges out toward the page edge */
   .panel__label { position: static; font-size: clamp(12px, min(1.2vw, 2.4vh), 20px); }
   .panel__index, .panel__symbol { display: none; }
   .panel--open { flex: 1 0 0; }
@@ -571,10 +583,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
   .hero__shout { font-size: 11vw; }
   .nav { top: 100%; right: -10px; margin-top: 8px; }
   .hero__copy { left: 15%; right: 7%; bottom: auto; top: 50%; transform: translateY(-50%); }
-  .hero__title { font-size: 14vw; }
-  .hero__copy > .eyebrow { font-size: 9px; margin-bottom: 20px; }
-  .hero__copy > .eyebrow::before { width: 28px; height: 5px; }
-  .hero__footer { flex-direction: row; align-items: flex-end; gap: 15px; margin-top: 24px; }
+  .hero__title { font-size: 11vw; }
+  .hero__footer { gap: 15px; margin-top: 24px; }
   .hero__text { font-size: 12px; max-width: 240px; }
   .round-arrow { width: 38px; height: 38px; }
   .pick-tab { font-size: 15px; bottom: 20px; padding: 18px 9px 18px 12px; }
@@ -599,7 +609,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
     clip-path: inset(-10px -10px 0 -10px); /* no shadow across the join, so tab and band read as one sheet */
   }
   .panel__tab::before { background-position: calc(var(--col) * -33vw) calc(var(--tab-h) - 1px); }
-  .panel__tab:hover { background: none; filter: brightness(1.12) drop-shadow(var(--tab-shadow)); }
+  .panel__tab:hover .panel__label { translate: 0 -5px; } /* nudges up */
   .panel__label { position: static; writing-mode: horizontal-tb; transform: none; font-size: 16px; }
   .panel[data-slug="cafe"], .panel[data-slug="club"] { --col: 0; }
   .panel[data-slug="store"], .panel[data-slug="about"] { --col: 1; }
@@ -620,6 +630,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
   .contacts li + li { flex: 0 0 calc(50% - 9px); } /* handles as a tidy 2×2 */
   .contacts + .text-link { margin-top: 4px; padding: 10px 0; }
   .modal { padding: 45px 28px; }
+  .hero__about { padding: 48px 7% 72px 15%; font-size: 14px; }
   .panel { transition: flex .5s, min-height .5s; }
   .panel__tab { transition: translate .5s, visibility .5s; }
   .story p, .story ul, .story ol { font-size: 14px; }

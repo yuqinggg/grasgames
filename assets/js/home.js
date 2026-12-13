@@ -1,6 +1,7 @@
 (() => {
   const hero = document.querySelector('.hero');
   const homeTab = document.querySelector('.home-tab');
+  const scroller = document.querySelector('.hero__scroll');
   const panels = [...document.querySelectorAll('.panel')];
   const nav = document.querySelector('.nav');
   const navToggle = document.querySelector('.nav__toggle');
@@ -36,6 +37,7 @@
     setReading(false);
     const reader = panels[index]?.querySelector('.panel__content--scroll');
     if (reader) reader.scrollTop = 0; // reopen from the top
+    scroller.scrollTo({ top: 0, behavior: 'instant' });
     hero.classList.toggle('hero--collapsed', index !== null);
     homeTab.hidden = index === null;
     document.title = index === null ? baseTitle : `${panels[index].querySelector('.panel__label').textContent} — Gras Games`;
@@ -83,6 +85,28 @@
     const outside = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
     if (e.target === modal && outside) modal.close();
   });
+
+  // the about text sits below the first screen of the hero; CSS scroll-behavior does the smoothing
+  const about = document.querySelector('.hero__about');
+  document.querySelector('[data-info]').addEventListener('click', () => {
+    scroller.scrollTo({ top: about.offsetTop });
+    about.focus({ preventScroll: true });
+  });
+
+  // CSS snap alone springs back from a small scroll, so any nudge jumps to the other screen
+  const canJump = (down, from) => (down ? from < about.offsetTop - 1 : from > 0 && from <= about.offsetTop + 1);
+  const jump = (down) => scroller.scrollTo({ top: down ? about.offsetTop : 0 });
+  scroller.addEventListener('wheel', (e) => {
+    if (e.ctrlKey || !e.deltaY || !canJump(e.deltaY > 0, scroller.scrollTop)) return;
+    e.preventDefault();
+    jump(e.deltaY > 0);
+  }, { passive: false });
+  let touch;
+  scroller.addEventListener('touchstart', (e) => { touch = { y: e.touches[0].clientY, top: scroller.scrollTop }; }, { passive: true });
+  scroller.addEventListener('touchend', (e) => {
+    const moved = touch.y - e.changedTouches[0].clientY;
+    if (Math.abs(moved) > 20 && canJump(moved > 0, touch.top)) jump(moved > 0);
+  }, { passive: true });
 
   // Mascot pupil follows the pointer; on touch it follows the last tap/drag, then settles back.
   // On mobile it also looks around at random whenever it isn't being touched.
