@@ -15,41 +15,57 @@
 <body>
   <main class="homepage">
     <section class="hero paper" aria-label="Home">
-      <header class="hero__header">
-        <a class="hero__brand" href="#home" data-home>
-          <svg class="hero__logo" viewBox="0 0 3573.59 1455.21" role="img" aria-label="Grås Games">
-            <text font-family="'Averia Serif Libre', serif" font-size="789.73" font-weight="700" transform="translate(1117.24 663.06)"><tspan x="200.13" y="0">Grå</tspan><tspan x="1550.16" y="0">s</tspan><tspan x="0" y="612.45">G</tspan><tspan x="561.84" y="612.45">ame</tspan><tspan x="2100.04" y="612.45">s</tspan></text>
-            <path d="M1055.69,124.05c4.15-16.68-8-32.98-25.16-33.78l-403.44-18.76c-177.12-7.2-305.7,58.91-377.1,158.54v-.07S19.13,302.04,19.13,302.04c-18.5,5.78-25.22,28.49-12.83,43.4l120.78,145.4,146.47,172.21c20.16,22.33,43.38,42.47,69.28,59.97l25.68,105.76c4.45,18.32,25.73,26.71,41.44,16.31,41.32-27.35,88.27-42.26,140.22-37.72,103,9.01,168.12,82.71,159.89,176.82-8.08,92.34-83.39,155.54-184.61,146.68-70.47-6.16-124.49-45.68-152.42-107.04-17.07-37.51-61.39-53.91-98.39-35.76l-45.08,22.12c-34.4,16.88-49.96,57.67-35.11,92.99,50.47,120.05,163.46,202.7,316.3,216.07,225.53,19.73,390.3-125.11,406.61-311.57,8.09-92.5-21.32-173.93-76.74-235.48-14.26-15.84-11.72-40.62,5.43-53.28,77.79-57.42,128.81-143.45,137.61-244.04,7.77-88.79-19.14-169.88-72.61-233.6l86.73,13.17c13.9,2.11,27.12-6.71,30.52-20.35l27.38-110.06ZM570.67,614.12c-103-9.01-172.83-90.27-163.97-191.5,8.7-99.44,91.9-170.9,194.89-161.89,103,9.01,174.3,93.98,165.59,193.43-8.86,101.22-93.52,168.97-196.51,159.96Z"/>
-          </svg>
-        </a>
-        <p class="hero__shout" hidden>Let’s play<span class="hero__shout-dot">.</span></p>
-        <nav class="nav" aria-label="Main navigation">
-          <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
-            <span class="nav__bar"></span>
-            <span class="nav__bar"></span>
-            <span class="nav__bar"></span>
-          </button>
-          <div class="nav__menu" id="nav-menu">
-            <ul class="nav__list">
-              <li><button class="nav__link" type="button" data-panel="0">Cafe</button></li>
-              <li><button class="nav__link" type="button" data-panel="1">Store</button></li>
-              <li><button class="nav__link" type="button" data-panel="2">Atelier</button></li>
-              <li><button class="nav__link" type="button" data-panel="3">Clüb</button></li>
-              <li><button class="nav__link" type="button" data-panel="4">About</button></li>
-              <li><button class="nav__link" type="button" data-panel="5">Contact</button></li>
-            </ul>
-          </div>
-        </nav>
-      </header>
+      <div class="hero__scroll">
+        <div class="hero__intro">
+          <header class="hero__header">
+            <a class="hero__brand" href="#home" data-home>
+              <svg class="hero__logo" viewBox="0 0 3573.59 1455.21" role="img" aria-label="Grås Games">
+                <text font-family="'Averia Serif Libre', serif" font-size="789.73" font-weight="700" transform="translate(1117.24 663.06)"><tspan x="200.13" y="0">Grå</tspan><tspan x="1550.16" y="0">s</tspan><tspan x="0" y="612.45">G</tspan><tspan x="561.84" y="612.45">ame</tspan><tspan x="2100.04" y="612.45">s</tspan></text>
+                <path d="M1055.69,124.05c4.15-16.68-8-32.98-25.16-33.78l-403.44-18.76c-177.12-7.2-305.7,58.91-377.1,158.54v-.07S19.13,302.04,19.13,302.04c-18.5,5.78-25.22,28.49-12.83,43.4l120.78,145.4,146.47,172.21c20.16,22.33,43.38,42.47,69.28,59.97l25.68,105.76c4.45,18.32,25.73,26.71,41.44,16.31,41.32-27.35,88.27-42.26,140.22-37.72,103,9.01,168.12,82.71,159.89,176.82-8.08,92.34-83.39,155.54-184.61,146.68-70.47-6.16-124.49-45.68-152.42-107.04-17.07-37.51-61.39-53.91-98.39-35.76l-45.08,22.12c-34.4,16.88-49.96,57.67-35.11,92.99,50.47,120.05,163.46,202.7,316.3,216.07,225.53,19.73,390.3-125.11,406.61-311.57,8.09-92.5-21.32-173.93-76.74-235.48-14.26-15.84-11.72-40.62,5.43-53.28,77.79-57.42,128.81-143.45,137.61-244.04,7.77-88.79-19.14-169.88-72.61-233.6l86.73,13.17c13.9,2.11,27.12-6.71,30.52-20.35l27.38-110.06ZM570.67,614.12c-103-9.01-172.83-90.27-163.97-191.5,8.7-99.44,91.9-170.9,194.89-161.89,103,9.01,174.3,93.98,165.59,193.43-8.86,101.22-93.52,168.97-196.51,159.96Z"/>
+              </svg>
+            </a>
+            <p class="hero__shout" hidden>Let’s play<span class="hero__shout-dot">.</span></p>
+            <nav class="nav" aria-label="Main navigation">
+              <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+                <span class="nav__bar"></span>
+                <span class="nav__bar"></span>
+                <span class="nav__bar"></span>
+              </button>
+              <div class="nav__menu" id="nav-menu">
+                <ul class="nav__list">
+                  <li><button class="nav__link" type="button" data-panel="0">Cafe</button></li>
+                  <li><button class="nav__link" type="button" data-panel="1">Store</button></li>
+                  <li><button class="nav__link" type="button" data-panel="2">Atelier</button></li>
+                  <li><button class="nav__link" type="button" data-panel="3">Clüb</button></li>
+                  <li><button class="nav__link" type="button" data-panel="4">About</button></li>
+                  <li><button class="nav__link" type="button" data-panel="5">Contact</button></li>
+                </ul>
+              </div>
+            </nav>
+          </header>
 
-      <div class="hero__copy" id="home">
-        <p class="eyebrow">The neighbourhood table for modern board games</p>
-        <h1 class="hero__title">Curious games.<br>Good people.</h1>
-        <div class="hero__footer">
-          <p class="hero__text">Clever without being exclusive, characterful without being childish. Pull up a chair — we’ll help you find your next favourite game.</p>
-          <a class="round-arrow" href="services/" aria-label="Our services">
-            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M5 14h17M15 6l8 8-8 8" stroke="currentColor" stroke-width="1.6"/></svg>
-          </a>
+          <div class="hero__copy" id="home">
+            <h1 class="hero__title">Good Games,<br>Games for Good.</h1>
+            <div class="hero__footer">
+              <p class="hero__text">A Singapore-based Social Enterprise</p>
+              <button class="round-arrow" type="button" data-info aria-label="About us">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14.9" cy="5.1" r="2.1" fill="currentColor"/><path d="M10.3 11l6.2-1.9-1.9 12.5c-.2 1.4 1.100 1.6 2.8-1.8l.6.3C16.7 23.3 15.2 25 13.1 25c-1.5 0-2.200-1-2-2.6l1.4-9.6c.2-1.500-.6-1.900-2.1-1.5z" fill="currentColor"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__about" aria-label="About Grås Games" role="region" tabindex="-1">
+        <p>Grås Games is a social enterprise built around a love for tabletop games, the arts, the environment, and the passionate community supporting us.</p>
+        <p>We aim to enrich lives through accessible &amp; inclusive gaming, acting as a nexus for under-served &amp; marginalised communities, independent creatives –artists, designers &amp; publishers– and others in the ecosystem.</p>
+        <p>Grås Games operates as a service-focused platform that encompasses:</p>
+        <ol>
+          <li>Curated Board Game Cafe Spaces with Special Events &amp; Workshops,</li>
+          <li>Online &amp; Retail Store featuring Indie &amp; Asian Game Titles &amp; Designers,</li>
+          <li>Makers Studio for Custom Fabrication (Digital &amp; 3D Printing), Creative Services (Design/Illustration, Photography/Videography) &amp; more,</li>
+          <li>Complimentary Gaming Opportunities &amp; Community Outreach Programmes</li>
+          <li>Bespoke Game Concierge Services</li>
+        </ol>
         </div>
       </div>
 
@@ -82,7 +98,7 @@
           <p>Our PLAY! Spaces feature a rotating, seasonal library, bringing together beloved Classics alongside thoughtfully curated selections of unique and lesser-known titles from Asian &amp; Indie designers, artists and publishers. Each title in our library is handpicked by our team of curators, reflecting and celebrating the diversity, richness, &amp; breadth of modern tabletop gaming. With a collection of over 200+ titles, you’ll be treated to fresh discoveries &amp; novel experiences with each visit!</p>
           <p class="story__break">More than just a space for tabletop gaming, our initiatives –such as Open Play tables– are designed to foster meaningful human connections. Our weekly Community Nights also extend on this initiative, welcoming people from diverse backgrounds for a communal get-together. This is a part of our ongoing efforts to make tabletop gaming more accessible to under-served and marginalised communities. (<a href="#about">Click here to explore our various Outreach Programmes</a>) Beyond discovering new games, we hope visitors leave having discovered new friendships and meaningful connections along the way.</p>
           <p class="story__break">From themed nights, competitions &amp; tournaments to auctions, game features, and other special events, our monthly events are an opportunity to discover &amp; experience tabletop gaming in different ways.</p>
-          <a class="story__float" href="https://docs.google.com/spreadsheets/d/110sVrm5TZ3bM8rs7uwXpyNaIiCj_eNCn_C9BRpI4gwc/edit?usp=drivesdk" target="_blank" rel="noopener">View our Library Catalogue</a>
+          <a class="story__float" href="https://docs.google.com/spreadsheets/d/110sVrm5TZ3bM8rs7uwXpyNaIiCj_eNCn_C9BRpI4gwc/edit?usp=drivesdk" target="_blank" rel="noopener">View our Library Catalogue <svg class="story__float-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2h5v5M14 2 7.5 8.5M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5"/></svg><span class="visually-hidden">(opens in a new tab)</span></a>
         </div>
       </div>
       <svg class="scroll-cue" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 5v17M6 15l8 8 8-8" stroke="currentColor" stroke-width="1.6"/></svg>
@@ -119,7 +135,7 @@
           <p>Our Atelier offers a comprehensive range of creative and fabrication services, spanning from illustration, design, localisation, 3D-modelling to prototyping, photography, videography, translation and more! From initial ideation to final production, we support the development of tabletop experiences at every stage of the creative process.</p>
           <p>Our in-house capabilities offer highly customised options for projects of all scales – from simple Print-and-Plays (PnPs) to fully-kitted, deluxe game components and bespoke editions.</p>
           <p>With Digital and 3D Printing (Resin &amp; Filament), we can produce a wide variety of customised game-specific &amp; tabletop accessories, including custom player dashboards, gaming cards, player mats, tokens, fitted inserts, and much more.</p>
-          <p>Have an idea in mind? <a href="#contact">Get in touch</a> and we’ll bring it to life!</p>
+          <p>Have an idea in mind?<br><a href="#contact">Get in touch</a> and we’ll bring it to life!</p>
         </div>
       </div>
       <svg class="scroll-cue" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 5v17M6 15l8 8 8-8" stroke="currentColor" stroke-width="1.6"/></svg>
@@ -177,24 +193,30 @@
             <p>Our goal is simple: to make the wonderful world of tabletop gaming more accessible, inclusive, and meaningful to everyone.</p>
           </aside>
           <h3>Our story</h3>
-          <p>Our story starts in 2018, as an individual exploratory initiative, long before Grås Games was officially established.</p>
-          <p>Through online communities and forums, we helped fellow gaming enthusiasts from all around the world source and ship games, particularly titles from Asian publishers that were not readily available to international audiences.</p>
-          <p>We felt that there were so many wonderful games being created, especially by smaller and independent publishers, that simply weren’t reaching the wider tabletop gaming community. Even for those who knew about these titles, getting their hands on a copy was often a challenge.</p>
-          <p>What started as a way to bridge that gap gradually developed into a personalised sourcing service, followed by small-volume imports and distribution to Singapore and beyond.</p>
-          <p>Over time, our journey expanded beyond simply bringing games to people. We wanted to create opportunities for people to discover, experience, and connect through them.</p>
-          <p>Today, Grås Games has grown to encompass curated gaming spaces, community events, creative services, and a growing network of publishers, designers, artists, and fellow enthusiasts, and we’re still growing.</p>
+          <p>Our story began in 2018, as an individual exploratory initiative, long before Grås Games was officially established.</p>
+          <p>Through online communities &amp; forums, we helped fellow gaming enthusiasts from all around the world source and ship hard-to-find games, particularly titles from Asian publishers, that were not readily available to international audiences.</p>
+          <p>Despite the abundance of unique and interesting games being published, especially by smaller and independent studios, they simply weren’t reaching the wider tabletop gaming community. Even if word had gone around about these titles, getting one’s hands on a copy was often a challenge.</p>
+          <p>It was this disappointment that led us to gradually develop our efforts further into an established personalised buyer service. From there, we continued to steadily grow into small-volume imports and distribution to Singapore and beyond.</p>
+          <p>Over time, our journey expanded beyond simply bringing games to people.<br>We want to create opportunities for people to discover, experience, and connect through them.</p>
+          <p>Today, Grås Games has grown to encompass not only our signature concierge services, but also curated PLAY! gaming spaces, community events, fabrication, creative services, with a growing network of publishers, designers, artists, and fellow enthusiasts behind us.</p>
           <h3>Beyond Just Games</h3>
           <p>Unlike a typical retailer, distributor, or board game cafe, we aspire to be a service-focused platform that connects different parts of the tabletop gaming community &amp; ecosystem.</p>
-          <p>Our Design-to-Table Approach shines a well-deserved spotlight on interesting &amp; unique titles by both established and independent publishers. This way, not only are we able to help gamers discover a new side to games, we are also able to focus on the efforts and hard work behind every production, featuring the designers, creators, studios, publishers, and manufacturers of the game.</p>
+          <p>Our Design-to-Table Approach shines a well-deserved spotlight on interesting &amp; unique titles by both established and independent publishers.</p>
+          <p>This way, not only are we able to help gamers discover a new side to games, we are also able to focus on the efforts and hard work behind every production, featuring the designers, creators, studios, publishers, and manufacturers of the game.</p>
           <p>Ultimately, we want Grås Games to be a bridge between different communities: publishers and players, creators and communities, and people from all walks of life.</p>
           <h3>Sustainable Play</h3>
-          <p>We recognise that the tabletop gaming industry, for all the joy and creativity it brings, has its significant environmental footprint. From manufacturing and packaging to materials and logistics, there are challenges that we cannot simply overlook.</p>
-          <p>We believe that small, conscious decisions can collectively make a large difference, and strive to encourage more environmentally responsible practices wherever possible. From packaging and material choices to the operation and logistical considerations, we want to contribute to a tabletop gaming community that not only grows, but grows sustainably and responsibly. While we understand that sustainability is an ongoing journey, we want to do away with the greenwashing, and faux-environmental practices.</p>
-          <p>As a company, we pledge to reduce unnecessary packaging materials, and always use upcycled materials for shipping &amp; mailing wherever possible. Similarly, for production, we are committed to reduce and minimize waste from prototypes and fabrication, recycling or reusing them. Additionally, we also look into exploring material alternatives that are sustainable &amp; responsibly-sourced.</p>
+          <p>We recognise that the tabletop gaming industry, for all the joy and creativity it brings, has its significant environmental footprint.</p>
+          <p>From manufacturing and packaging to materials and logistics, there are challenges that we cannot simply overlook.</p>
+          <p>We believe that small, conscious decisions can collectively make a large difference, and strive to encourage more environmentally responsible practices wherever possible.</p>
+          <p>From packaging and material choices to the operation and logistical considerations, we want to contribute to a tabletop gaming community that not only grows, but grows sustainably and responsibly.</p>
+          <p>While we understand that sustainability is an ongoing journey, we want to do away with the greenwashing, and faux-environmental practices.</p>
+          <p>As a company, we pledge to reduce unnecessary packaging materials, and always use upcycled materials for shipping &amp; mailing wherever possible.</p>
+          <p>Similarly, for production, we are committed to reduce and minimize waste from prototypes and fabrication, recycling or reusing them. Additionally, we also look into exploring material alternatives that are sustainable &amp; responsibly-sourced.</p>
           <p>We invite customers to reuse or donate games, and we’ll be happy to help organise board game exchanges, markets, or auctions helping to redistribute pre-loved games.</p>
           <p><strong>Grås Games is dedicated to use 100% Upcycled &amp; Reused Materials in Packaging for Shipping &amp; Freight, and In-Store Pickups (Reusable Bags)</strong></p>
           <h3>Social Goals, Efforts &amp; Impact</h3>
-          <p>At Grås Games, we believe that the joy of community and play should be accessible to everyone, regardless of their background or circumstances. As a social enterprise, we strive to use the medium of tabletop gaming to bring people together &amp; help foster social connections.</p>
+          <p>At Grås Games, we believe that the joy of community and play should be accessible to everyone, regardless of their background or circumstances.</p>
+          <p>As a social enterprise, we strive to use the medium of tabletop gaming to bring people together &amp; help foster social connections.</p>
           <p>We hope this would create positive experiences for all communities, especially with particular focus on:</p>
           <ol>
             <li>
@@ -202,7 +224,7 @@
               <p>We strongly believe that financial circumstances should not be the barrier to experiencing the joys of community play.</p>
             </li>
             <li>
-              <strong>Under-served &amp; Vulnerable Individuals (e.g. elderly, socially-isolated, LGBTQIA+, etc.)</strong>
+              <strong>Under-served &amp; Vulnerable Individuals</strong><br><em>(e.g. elderly, socially-isolated, LGBTQIA+, etc.)</em>
               <p>The pervasiveness of loneliness &amp; social isolation in modern society is undeniable, not just with seniors living alone, but also the equally vulnerable young generations. Individuals may be chronically isolated or disconnected from their communities, experience social anxiety or find it difficult to make friends, or simply be dealing with major life changes.</p>
             </li>
             <li>
@@ -213,8 +235,9 @@
           </ol>
           <h3>Opening Up to the Community</h3>
           <p>To engage with these groups, we actively organise community events such as Open-Table gaming sessions, game introductions, showcases, amongst other activities.</p>
-          <p>All sessions at our PLAY! Spaces also come with the option of either a Private or Community Table. Community Tables are open for other players to join in, great for individuals or groups who would like to expand their existing social circle. Grås Games also helps run and facilitate other externally hosted sessions in residential areas.</p>
-          <h3>Free-for-All? Free for Everyone</h3>
+          <p>All sessions at our PLAY! Spaces also come with the option of either a Private or Community Table. Community Tables are open for other players to join in, great for individuals or groups who may like to expand their existing social circle.</p>
+          <p>Grås Games also helps run and facilitate other externally hosted sessions in residential areas.</p>
+          <h3>Free-for-All?<br>Free for Everyone</h3>
           <p>At our PLAY! Spaces, we host complimentary gaming sessions during our scheduled weekly Community Nights.</p>
           <p>During our hosted community sessions, we also put an extra effort to match players to foster intergenerational ties, where younger and older participants can play and interact together, participating as equals regardless of age or background. We also take into account and carefully consider how best to pair individuals with different levels of social openness, giving introverted or quiet players a chance to express themselves, whilst being able to safely stay within their comfort zones.</p>
           <p>During these events, participants are also welcome to Pay-it-Forward, sponsoring games, events, or opportunities for others in the community.</p>
@@ -222,7 +245,7 @@
           <p>Additionally, eligible individuals are also able to apply for Complimentary or Subsidised Clüb Passes that grants access to unlimited visits to use the game library at any hour. These passes are also indistinguishable from Standard Clüb Passes, ensuring privacy and discretion for all members – experiences should be enjoyed without distinction or stigma.</p>
           <p class="story__break">On top of these subsidised sessions, community programmes, and ongoing efforts, we are constantly on the lookout for partnerships and collaborations with various social service &amp; community organisations alike. As we grow, we will strengthen our efforts, creating more opportunities for people to connect, participate, and experience the joy of play.</p>
           <p>We hope we can inspire others to also participate in, contribute to, and bring about meaningful change. Sometimes, the simplest act of bringing people together is enough to ignite the most meaningful of impacts.</p>
-          <p><strong><a href="#contact">If you would like to volunteer, or are an organisation that would like to work together, please reach out to us!</a></strong></p>
+          <p><strong>If you would like to volunteer, or are an organisation that would like to work together, please <a href="#contact">reach out to us</a>!</strong></p>
         </div>
       </div>
       <svg class="scroll-cue" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 5v17M6 15l8 8 8-8" stroke="currentColor" stroke-width="1.6"/></svg>
